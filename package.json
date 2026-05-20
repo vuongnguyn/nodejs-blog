@@ -1,0 +1,33 @@
+{
+  "name": "nodejs-blog",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "blog",
+    "first",
+    "project"
+  ],
+  "homepage": "https://github.com/vuongnguyn/nodejs-blog#readme",
+  "bugs": {
+    "url": "https://github.com/vuongnguyn/nodejs-blog/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuongnguyn/nodejs-blog.git"
+  },
+  "license": "ISC",
+  "author": "vuong nguyen",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
