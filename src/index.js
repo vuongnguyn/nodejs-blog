@@ -15,9 +15,7 @@ app.use(express.json());
 app.use("/api/users", router);
 
 app.get("/", (req, res) => {
-  res.status(200).send(`
-      <h1 style="color: blue;">Welcome to the Express.js App</h1>
-    `);
+  res.status(200).sendFile("frontend/index.html", { root: __dirname });
 });
 
 app.listen(port, () => {
