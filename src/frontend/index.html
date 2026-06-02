@@ -6,13 +6,69 @@
     <title>Document</title>
   </head>
   <body>
-    <div id="header"></div>
+    <header>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/login">Login</a></li>
+      </ul>
+    </header>
+
     <main>
-      <div id="content">
-        <h1>Welcome to the Express.js App</h1>
+      <div id="signup-container">
+        <form>
+          <label>Username:</label>
+          <input type="text" id="username" />
+
+          <label>Password</label>
+          <input type="password" id="password" />
+
+          <label>Confirm Password</label>
+          <input type="password" id="confirm-password" />
+
+          <label>Email</label>
+          <input type="email" id="email" />
+
+          <button type="button" onClick="register()">Sign Up</button>
+        </form>
       </div>
     </main>
-    <div id="footer"></div>
-    <script src="script.js"></script>
+
+    <footer>
+      <p>&copy; 2026 My website. All rights reserved.</p>
+    </footer>
+
+    <script>
+      function register() {
+        let username = document.getElementById("username").value;
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirm-password").value;
+        let email = document.getElementById("email").value;
+
+        if (username === "") {
+          alert("Username cannot be empty");
+          return;
+        }
+
+        if (password === "") {
+          alert("Password cannot be empty");
+          return;
+        }
+
+        if (confirmPassword === "") {
+          alert("Please confirm your password");
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          alert("Passwords do not match");
+          return;
+        }
+
+        if (email === "") {
+          alert("Email cannot be empty");
+          return;
+        }
+      }
+    </script>
   </body>
 </html>
