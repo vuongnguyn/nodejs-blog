@@ -3,100 +3,411 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>NodeJS Blog — Sign Up</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --primary: #0f62fe;
+        --accent: #06b6d4;
+        --radius: 12px;
+        --shadow: 0 6px 20px rgba(15, 22, 39, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+        font-family:
+          Inter,
+          system-ui,
+          Segoe UI,
+          Roboto,
+          "Helvetica Neue",
+          Arial;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      header {
+        background: transparent;
+        padding: 18px 24px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        font-weight: 600;
+        letter-spacing: 0.2px;
+        color: var(--primary);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+      nav a:hover {
+        background: rgba(15, 98, 254, 0.06);
+        color: var(--primary);
+      }
+
+      main {
+        padding: 28px 0 60px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: 28px;
+        align-items: start;
+      }
+
+      /* signup card */
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      .signup-card {
+        padding: 28px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      p.lead {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      label {
+        font-size: 13px;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="file"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #e6e9ef;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 14px;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+      }
+      .row .col {
+        flex: 1;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(15, 98, 254, 0.14);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--primary);
+        border: 1px solid rgba(15, 98, 254, 0.08);
+      }
+
+      .meta {
+        margin-top: 10px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .social {
+        display: inline-block;
+        text-decoration: none;
+        color: #fff;
+        background: #1877f2;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+      }
+
+      /* table */
+      .data-table {
+        margin-top: 18px;
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 10px;
+      }
+      .data-table th,
+      .data-table td {
+        padding: 10px 12px;
+        background: linear-gradient(90deg, #fff, #fbfdff);
+        text-align: left;
+        font-size: 14px;
+        color: #0f172a;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .data-table tr:nth-child(even) td {
+        background: #fbfdff;
+      }
+
+      /* right column */
+      .info-card {
+        padding: 20px;
+      }
+      .map {
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 12px;
+      }
+      .map iframe {
+        display: block;
+        width: 100%;
+        height: 260px;
+        border: 0;
+      }
+
+      footer {
+        padding: 18px 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .info-card {
+          order: 2;
+        }
+      }
+    </style>
   </head>
   <body>
     <header>
-      <nav>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/pages/login.html">Login</a></li>
-        </ul>
-      </nav>
+      <div class="container">
+        <nav>
+          <div class="logo">NodeJS Blog</div>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#" id="login-link">Login</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main>
-      <div id="signup-container">
-        <form>
-          <label>Username:</label>
-          <input type="text" id="username" />
+      <div class="container">
+        <div class="grid">
+          <section class="card signup-card">
+            <h1>Create your account</h1>
+            <p class="lead">
+              Join the community — create posts, comment, and share.
+            </p>
 
-          <label>Password</label>
-          <input type="password" id="password" />
+            <form id="signup-form" novalidate>
+              <div>
+                <label for="username">Username</label>
+                <input
+                  type="text"
+                  id="username"
+                  placeholder="Choose a username"
+                  required
+                />
+              </div>
 
-          <label>Confirm Password</label>
-          <input type="password" id="confirm-password" />
+              <div class="row">
+                <div class="col">
+                  <label for="password">Password</label>
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="Your password"
+                    required
+                  />
+                </div>
+                <div class="col">
+                  <label for="confirm-password">Confirm Password</label>
+                  <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Confirm password"
+                    required
+                  />
+                </div>
+              </div>
 
-          <label>Email</label>
-          <input type="email" id="email" />
+              <div>
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
 
-          <button type="button" onClick="register()">Sign Up</button>
-        </form>
+              <div>
+                <label for="avatar">Avatar (optional)</label>
+                <input type="file" id="avatar" accept="image/*" />
+              </div>
 
-        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+              <div class="meta">
+                <button type="button" id="registerBtn" class="btn btn-primary">
+                  Sign Up
+                </button>
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <a
+                  class="social"
+                  href="https://www.facebook.com/"
+                  target="_blank"
+                  rel="noreferrer"
+                  >Continue with Facebook</a
+                >
+              </div>
 
-        <table>
-          <tr>
-            <th>Username</th>
-            <th>Email</th>
-          </tr>
+              <table class="data-table" aria-label="sample users">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>JohnDoe</td>
+                    <td>john.doe@example.com</td>
+                  </tr>
+                </tbody>
+              </table>
+            </form>
+          </section>
 
-          <tr>
-            <td>JohnDoe</td>
-            <td>john.doe@example.com</td>
-          </tr>
-        </table>
+          <aside class="card info-card">
+            <h3>Our location</h3>
+            <p class="lead" style="margin-top: 6px">
+              Come visit or drop us a message.
+            </p>
+            <div class="map" aria-hidden="false">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14896.603644108816!2d105.77032909999998!3d21.02664685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313454ae2c64bcd3%3A0xb01a80c695175c5f!2zQuG7h25oIFZp4buHbiBUaOG7gyBUaGFvIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1780397021108!5m2!1svi!2s"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen=""
+              ></iframe>
+            </div>
 
-        <input type="file" />
-
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14896.603644108816!2d105.77032909999998!3d21.02664685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x313454ae2c64bcd3%3A0xb01a80c695175c5f!2zQuG7h25oIFZp4buHbiBUaOG7gyBUaGFvIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1780397021108!5m2!1svi!2s"
-          width="600"
-          height="450"
-          style="border: 0"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
+            <div style="margin-top: 14px; font-size: 14px; color: var(--muted)">
+              Need help?
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </div>
+          </aside>
+        </div>
       </div>
     </main>
 
     <footer>
-      <p>&copy; 2026 My website. All rights reserved.</p>
+      <div class="container">&copy; 2026 My website. All rights reserved.</div>
     </footer>
 
     <script>
-      function register() {
-        let username = document.getElementById("username").value;
-        let password = document.getElementById("password").value;
-        let confirmPassword = document.getElementById("confirm-password").value;
-        let email = document.getElementById("email").value;
-
-        if (username === "") {
-          alert("Username cannot be empty");
-          return;
-        }
-
-        if (password === "") {
-          alert("Password cannot be empty");
-          return;
-        }
-
-        if (confirmPassword === "") {
-          alert("Please confirm your password");
-          return;
-        }
-
-        if (password !== confirmPassword) {
-          alert("Passwords do not match");
-          return;
-        }
-
-        if (email === "") {
-          alert("Email cannot be empty");
-          return;
-        }
+      function showAlert(message) {
+        // minimal unobtrusive feedback
+        const el = document.createElement("div");
+        el.textContent = message;
+        el.style.position = "fixed";
+        el.style.right = "18px";
+        el.style.bottom = "18px";
+        el.style.padding = "10px 12px";
+        el.style.background = "rgba(15,98,254,0.95)";
+        el.style.color = "#fff";
+        el.style.borderRadius = "8px";
+        el.style.boxShadow = "0 6px 18px rgba(2,6,23,0.2)";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
       }
+
+      document
+        .getElementById("registerBtn")
+        .addEventListener("click", function () {
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirm-password").value;
+          const email = document.getElementById("email").value.trim();
+
+          if (!username) {
+            showAlert("Username cannot be empty");
+            return;
+          }
+          if (!password) {
+            showAlert("Password cannot be empty");
+            return;
+          }
+          if (!confirmPassword) {
+            showAlert("Please confirm your password");
+            return;
+          }
+          if (password !== confirmPassword) {
+            showAlert("Passwords do not match");
+            return;
+          }
+          if (!email) {
+            showAlert("Email cannot be empty");
+            return;
+          }
+
+          // success (placeholder)
+          showAlert("Account created (demo).");
+          document.getElementById("signup-form").reset();
+        });
     </script>
   </body>
 </html>
