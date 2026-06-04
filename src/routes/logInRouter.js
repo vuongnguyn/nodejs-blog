@@ -4,6 +4,6 @@ const { logInLogic } = require("../controllers/logInController");
 
 router.use(express.json());
 
-router.post("/", logInLogic);
+router.post("/:username", logInLogic);
 
 module.exports = router;
