@@ -1,4 +1,5 @@
 const db = require("../config/db");
+const userService = require("../services/userService");
 const bcrypt = require("bcrypt");
 
 // get all information of a user by username.
